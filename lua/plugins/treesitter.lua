@@ -2,7 +2,10 @@ return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
   lazy = false,
-  build = ":TSUpdate",
+  -- :TSUpdate is async, so quitting early leaves old parsers with new queries.
+  build = function()
+    require("nvim-treesitter").update(nil, { summary = true }):wait(300000)
+  end,
   config = function()
     local ts = require("nvim-treesitter")
     local languages = { "lua", "rust", "vim", "vimdoc", "markdown", "markdown_inline", "python", "query", "cmake", "cpp" }
